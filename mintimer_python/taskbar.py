@@ -55,6 +55,8 @@ def identify_process():
 
 def relaunch_command(icon):
     executable = Path(sys.executable)
+    if executable.stem.lower() == "mintimer":  # The portable build's launcher starts MinTimer by itself.
+        return list2cmdline([str(executable)])
     windowed = executable.with_name("pythonw.exe")
     launcher = windowed if windowed.is_file() else executable
     return list2cmdline([str(launcher), str(icon.parents[1] / "MinTimer.pyw")])
